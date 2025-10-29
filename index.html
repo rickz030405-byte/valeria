@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor Valeria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffcce6, #ffe6f2, #e6f2ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            touch-action: manipulation;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 20px;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeIn 2s forwards 1s;
+            font-weight: 700;
+        }
+
+        .name {
+            color: #ff4081;
+            text-shadow: 0 0 10px rgba(255, 64, 129, 0.5);
+        }
+
+        .dedication {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeIn 2s forwards 2s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .dedication p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 1.5rem;
+            color: #d81b60;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .flowers-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            opacity: 0;
+            animation: growFlower 4s forwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flower-petals {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .petal {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform-origin: center 30px;
+        }
+
+        .flower-center {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffcc00, #ff9900);
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+
+        .stem {
+            width: 5px;
+            height: 120px;
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            margin-top: -10px;
+            position: relative;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            background-color: #4CAF50;
+            border-radius: 50% 0 50% 0;
+            top: 40px;
+            z-index: 1;
+        }
+
+        .leaf.left {
+            left: -15px;
+            transform: rotate(-20deg);
+        }
+
+        .leaf.right {
+            right: -15px;
+            transform: rotate(20deg) scaleX(-1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes growFlower {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-5deg);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05) rotate(2deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4081;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(10px, -30px) scale(1.2);
+            }
+
+            50% {
+                transform: translate(-10px, -60px) scale(1.1);
+            }
+
+            75% {
+                transform: translate(5px, -90px) scale(0.9);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(0, -120px) scale(0.7);
+            }
+        }
+
+        .touch-instruction {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #d81b60;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Diseño responsivo */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .dedication {
+                padding: 20px;
+            }
+
+            .dedication p {
+                font-size: 1.2rem;
+            }
+
+            .signature {
+                font-size: 1.3rem;
+            }
+
+            .flower-petals {
+                width: 50px;
+                height: 50px;
+            }
+
+            .petal {
+                width: 25px;
+                height: 35px;
+            }
+
+            .flower-center {
+                width: 16px;
+                height: 16px;
+            }
+
+            .stem {
+                height: 100px;
+            }
+
+            .touch-instruction {
+                font-size: 1rem;
+                bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .dedication p {
+                font-size: 1rem;
+            }
+
+            .signature {
+                font-size: 1.1rem;
+            }
+
+            .flower-petals {
+                width: 40px;
+                height: 40px;
+            }
+
+            .petal {
+                width: 20px;
+                height: 28px;
+            }
+
+            .flower-center {
+                width: 12px;
+                height: 12px;
+            }
+
+            .stem {
+                height: 80px;
+                width: 4px;
+            }
+
+            .leaf {
+                width: 18px;
+                height: 12px;
+            }
+        }
+
+        /* Efecto de brillo en el texto */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff4081, 0 0 20px #ff4081;
+            }
+
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff4081, 0 0 40px #ff4081;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flowers-container" id="flowersContainer"></div>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <h1>Para <span class="name glow">Valeria</span></h1>
+        <div class="dedication">
+            <p>Mi amor, cada día a tu lado es un regalo que atesoro en mi corazón.</p>
+            <p>Eres la luz que ilumina mis días y la razón por la que mi corazón late con tanta fuerza.</p>
+            <p>Como estas flores, mi amor por ti crece y se fortalece con cada amanecer.</p>
+            <p class="signature">Con todo mi amor, para siempre.</p>
+        </div>
+    </div>
+
+    <div class="touch-instruction">
+        <i class="fas fa-hand-pointer"></i> Toca la pantalla para crear corazones
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const flowersContainer = document.getElementById('flowersContainer');
+            const heartsContainer = document.getElementById('heartsContainer');
+
+            // Colores para las flores
+            const flowerColors = [
+                '#ff66a3', '#ff80ab', '#ff4d94', '#ff99cc', '#ffb3d9',
+                '#ff4da6', '#ff66b2', '#ff1a75', '#ff3385', '#e60073'
+            ];
+
+            // Crear flores
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFlower();
+                }, i * 300);
+            }
+
+            // Crear corazones al tocar/hacer clic
+            document.addEventListener('click', function (e) {
+                createHeartsAtPosition(e.clientX, e.clientY, 10);
+            });
+
+            // Para dispositivos táctiles
+            document.addEventListener('touchstart', function (e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                createHeartsAtPosition(touch.clientX, touch.clientY, 15);
+            });
+
+            function createFlower() {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+
+                // Posición aleatoria
+                const left = 5 + Math.random() * 90;
+                const top = 10 + Math.random() * 80;
+
+                flower.style.left = `${left}%`;
+                flower.style.top = `${top}%`;
+
+                // Tamaño aleatorio
+                const scale = 0.6 + Math.random() * 0.8;
+                flower.style.transform = `scale(${scale})`;
+
+                // Color aleatorio para los pétalos
+                const colorIndex = Math.floor(Math.random() * flowerColors.length);
+                const petalColor = flowerColors[colorIndex];
+
+                // Contenedor de pétalos
+                const flowerPetals = document.createElement('div');
+                flowerPetals.className = 'flower-petals';
+
+                // Crear pétalos
+                for (let i = 0; i < 8; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.backgroundColor = petalColor;
+                    petal.style.transform = `rotate(${i * 45}deg)`;
+                    flowerPetals.appendChild(petal);
+                }
+
+                // Centro de la flor
+                const flowerCenter = document.createElement('div');
+                flowerCenter.className = 'flower-center';
+
+                // Tallo
+                const stem = document.createElement('div');
+                stem.className = 'stem';
+
+                // Hojas
+                const leafLeft = document.createElement('div');
+                leafLeft.className = 'leaf left';
+
+                const leafRight = document.createElement('div');
+                leafRight.className = 'leaf right';
+
+                stem.appendChild(leafLeft);
+                stem.appendChild(leafRight);
+
+                flowerPetals.appendChild(flowerCenter);
+                flower.appendChild(flowerPetals);
+                flower.appendChild(stem);
+
+                flowersContainer.appendChild(flower);
+
+                // Retraso de animación aleatorio
+                const delay = Math.random() * 2;
+                flower.style.animationDelay = `${delay}s`;
+            }
+
+            function createHeartsAtPosition(x, y, count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        createHeart(x, y);
+                    }, i * 100);
+                }
+            }
+
+            function createHeart(x, y) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+
+                // Posición inicial
+                heart.style.left = `${x}px`;
+                heart.style.top = `${y}px`;
+
+                // Color aleatorio
+                const hue = 330 + Math.random() * 30;
+                heart.style.color = `hsl(${hue}, 100%, 65%)`;
+
+                // Tamaño aleatorio
+                const size = 20 + Math.random() * 30;
+                heart.style.fontSize = `${size}px`;
+
+                heartsContainer.appendChild(heart);
+
+                // Animación
+                const animationDuration = 2 + Math.random() * 2;
+                heart.style.animation = `floatHeart ${animationDuration}s ease-out forwards`;
+
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, animationDuration * 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>
